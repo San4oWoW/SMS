@@ -4,10 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="SmartMealService Environment Editor"
-        Width="1100"
+        Title="Тестовое WPF-приложение для SmartMealService"
+        Width="1080"
         Height="720"
-        MinWidth="900"
+        MinWidth="760"
         MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Background="#FFF4C8">
@@ -19,10 +19,11 @@
         </LinearGradientBrush>
 
         <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="150" />
             <Setter Property="Margin" Value="0,0,0,14" />
-            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Padding" Value="16,12" />
             <Setter Property="Foreground" Value="#FFF9FAF3" />
-            <Setter Property="Background" Value="#FF3F4D3C" />
+            <Setter Property="Background" Value="#FF465541" />
             <Setter Property="BorderBrush" Value="#00000000" />
             <Setter Property="FontSize" Value="15" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -31,7 +32,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}" CornerRadius="14">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}" />
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -40,26 +43,27 @@
     </Window.Resources>
 
     <Grid Background="{StaticResource WindowBackgroundBrush}">
-        <Border Margin="28"
-                Padding="26"
+        <Border Margin="24"
+                Padding="24"
                 CornerRadius="30"
                 Background="#FFFFFBF2"
                 BorderBrush="#FFE6D99A"
                 BorderThickness="1">
-            <Grid>
+            <Grid x:Name="ContentGrid">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="100" />
+                    <ColumnDefinition x:Name="ActionColumnDefinition" Width="170" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Border Grid.Column="0"
+                <Border x:Name="TableHostBorder"
                         Grid.Row="0"
+                        Grid.Column="0"
                         Padding="12"
-                        CornerRadius="24"
+                        CornerRadius="26"
                         BorderBrush="#FF57534A"
                         BorderThickness="2.2"
                         Background="#FFFDFCFA">
@@ -74,16 +78,33 @@
                               Background="Transparent"
                               AlternatingRowBackground="#FFF7F1E2"
                               RowBackground="#FFFFFCF7"
-                              MinRowHeight="52">
+                              MinRowHeight="52"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter Property="Foreground" Value="#FF3C3A31" />
+                                <Setter Property="Background" Value="#FFF3E8C8" />
+                                <Setter Property="BorderBrush" Value="#FFE0D4AB" />
+                                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                <Setter Property="Padding" Value="10,8" />
+                            </Style>
+                        </DataGrid.Resources>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Поле"
-                                                Width="1.2*"
+                                                Width="1.1*"
+                                                MinWidth="180"
                                                 Binding="{Binding Name}"
                                                 IsReadOnly="True" />
-                            <DataGridTemplateColumn Header="Значение" Width="2.2*">
+                            <DataGridTemplateColumn Header="Значение"
+                                                    Width="2*"
+                                                    MinWidth="240">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Value}" TextWrapping="Wrap" Margin="4" />
+                                        <TextBlock Margin="4"
+                                                   Text="{Binding Value}"
+                                                   TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -99,48 +120,55 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="Комментарий"
-                                                Width="1.3*"
+                                                Width="1.2*"
+                                                MinWidth="220"
                                                 Binding="{Binding Comment}"
                                                 IsReadOnly="True" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </Border>
 
-                <StackPanel Grid.Column="1"
-                            Grid.Row="0"
-                            Margin="24,0,0,0"
-                            VerticalAlignment="Stretch">
-                    <TextBlock Text="Тестовое WPF-приложение для SmartMealService"
-                               FontSize="20"
-                               FontWeight="SemiBold"
-                               Foreground="#FF4A483D"
-                               TextWrapping="Wrap"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               Margin="0,32,0,42">
-                        <TextBlock.LayoutTransform>
-                            <RotateTransform Angle="90" />
-                        </TextBlock.LayoutTransform>
-                    </TextBlock>
+                <Border x:Name="ActionsBorder"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="20,0,0,0"
+                        Padding="18"
+                        CornerRadius="26"
+                        Background="#FFF8F2DE"
+                        BorderBrush="#FFD2C38F"
+                        BorderThickness="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
 
-                    <Button x:Name="SaveButton"
-                            Content="Сохранить"
-                            Style="{StaticResource ActionButtonStyle}"
-                            Click="SaveButton_Click" />
-                    <Button x:Name="CloseButton"
-                            Content="Закрыть"
-                            Style="{StaticResource ActionButtonStyle}"
-                            Background="#FF8A3D2E"
-                            Click="CloseButton_Click" />
-                </StackPanel>
+                        <Button x:Name="SaveButton"
+                                Grid.Row="1"
+                                Content="Сохранить"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Click="SaveButton_Click" />
+                        <Button x:Name="CloseButton"
+                                Grid.Row="2"
+                                Content="Закрыть"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Background="#FF984731"
+                                Margin="0"
+                                Click="CloseButton_Click" />
+                    </Grid>
+                </Border>
 
                 <TextBlock x:Name="StatusTextBlock"
-                           Grid.Column="0"
                            Grid.Row="1"
-                           Margin="10,16,0,0"
+                           Grid.Column="0"
+                           Grid.ColumnSpan="2"
+                           Margin="6,14,6,0"
                            FontSize="14"
                            Foreground="#FF55554C"
-                           Text="Загрузка данных..." />
+                           Text="Загрузка данных..."
+                           TextWrapping="Wrap" />
             </Grid>
         </Border>
     </Grid>

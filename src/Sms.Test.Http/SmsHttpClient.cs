@@ -21,7 +21,7 @@ public sealed class SmsHttpClient : ISmsClient, IDisposable
     private readonly HttpClient _httpClient;
     private readonly string _endpoint;
 
-    public SmsHttpClient(SmsHttpClientOptions options)
+    public SmsHttpClient(SmsHttpClientOptions options, HttpMessageHandler? httpMessageHandler = null)
     {
         ArgumentNullException.ThrowIfNull(options);
 
@@ -36,7 +36,9 @@ public sealed class SmsHttpClient : ISmsClient, IDisposable
         }
 
         _endpoint = options.Endpoint;
-        _httpClient = new HttpClient
+        _httpClient = new HttpClient(
+            httpMessageHandler ?? CreateDefaultHandler(options.BaseUrl),
+            disposeHandler: true)
         {
             BaseAddress = new Uri(options.BaseUrl, UriKind.Absolute),
             Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds <= 0 ? 30 : options.TimeoutSeconds),
@@ -177,5 +179,16 @@ public sealed class SmsHttpClient : ISmsClient, IDisposable
     public void Dispose()
     {
         _httpClient.Dispose();
+    }
+
+    private static HttpMessageHandler CreateDefaultHandler(string baseUrl)
+    {
+        var baseUri = new Uri(baseUrl, UriKind.Absolute);
+        return new HttpClientHandler
+        {
+            // Локальный тестовый стенд не должен ходить через системный proxy, иначе loopback-запросы
+            // в некоторых средах превращаются в 502 еще до попадания на mock server.
+            UseProxy = !baseUri.IsLoopback,
+        };
     }
 }

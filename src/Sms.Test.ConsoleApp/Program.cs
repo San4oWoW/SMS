@@ -78,6 +78,10 @@ public static class Program
             Console.WriteLine();
             Console.WriteLine("Введите позиции заказа в формате Код1:Количество1;Код2:Количество2;...");
             var input = Console.ReadLine();
+            if (input is null)
+            {
+                throw new InvalidOperationException("\u0412\u0432\u043e\u0434 \u0438\u0437 \u043a\u043e\u043d\u0441\u043e\u043b\u0438 \u0431\u044b\u043b \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d \u0434\u043e \u0444\u043e\u0440\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f \u0437\u0430\u043a\u0430\u0437\u0430.");
+            }
 
             if (OrderInputParser.TryParse(input, menuItems, out var order, out var errorMessage))
             {

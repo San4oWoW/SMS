@@ -45,8 +45,8 @@ public static class OrderInputParser
                 return false;
             }
 
-            var article = parts[0];
-            var normalizedQuantity = parts[1].Replace(',', '.');
+            var article = NormalizeToken(parts[0]);
+            var normalizedQuantity = NormalizeToken(parts[1]).Replace(',', '.');
 
             // Предположение: пользователь вводит именно артикул, потому что он выводится в консоль как "Код (артикул)".
             if (!menuByArticle.TryGetValue(article, out var menuItem))
@@ -83,5 +83,19 @@ public static class OrderInputParser
         }
 
         return true;
+    }
+
+    private static string NormalizeToken(string value)
+    {
+        var filtered = value
+            .Where(
+                character =>
+                {
+                    var category = CharUnicodeInfo.GetUnicodeCategory(character);
+                    return category is not UnicodeCategory.Control and not UnicodeCategory.Format;
+                })
+            .ToArray();
+
+        return new string(filtered).Trim();
     }
 }

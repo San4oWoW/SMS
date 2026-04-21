@@ -34,8 +34,8 @@ public sealed class EnvironmentVariableService
             throw new InvalidOperationException("At least one environment variable name must be configured.");
         }
 
-        // Предположение: используем User по умолчанию, чтобы не требовать административные права,
-        // но при этом сохранить значения между перезапусками ОС и сделать их доступными другим приложениям текущего пользователя.
+        // По требованиям значения должны сохраняться после перезапуска ОС и быть доступны другим приложениям.
+        // Поэтому здесь поддерживаются только User и Machine, а все прочие варианты сводятся к User.
         _target = ResolveTarget(settings.EnvironmentVariables.Target);
     }
 
@@ -109,7 +109,6 @@ public sealed class EnvironmentVariableService
         return configuredTarget?.Trim().ToLowerInvariant() switch
         {
             "machine" => EnvironmentVariableTarget.Machine,
-            "process" => EnvironmentVariableTarget.Process,
             _ => EnvironmentVariableTarget.User,
         };
     }

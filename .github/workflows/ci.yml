@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+
+      - name: Restore dependencies
+        run: dotnet restore Sms.Test.slnx
+
+      - name: Build solution
+        run: dotnet build Sms.Test.slnx -c Release --no-restore
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          dotnet test .\tests\Sms.Test.Contracts.Tests\Sms.Test.Contracts.Tests.csproj -c Release --no-build --logger "trx;LogFileName=contracts-tests.trx" --results-directory artifacts/test-results/contracts
+          dotnet test .\tests\Sms.Test.Http.Tests\Sms.Test.Http.Tests.csproj -c Release --no-build --logger "trx;LogFileName=http-tests.trx" --results-directory artifacts/test-results/http
+          dotnet test .\tests\Sms.Test.ConsoleApp.Tests\Sms.Test.ConsoleApp.Tests.csproj -c Release --no-build --logger "trx;LogFileName=console-tests.trx" --results-directory artifacts/test-results/console
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: artifacts/test-results

@@ -10,3 +10,4 @@ TestResults/
 *.pdb
 logs/
 src/**/logs/
+artifacts/

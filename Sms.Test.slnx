@@ -4,6 +4,12 @@
     <Project Path="src/Sms.Test.Contracts/Sms.Test.Contracts.csproj" />
     <Project Path="src/Sms.Test.Grpc/Sms.Test.Grpc.csproj" />
     <Project Path="src/Sms.Test.Http/Sms.Test.Http.csproj" />
+    <Project Path="src/Sms.Test.MockServer/Sms.Test.MockServer.csproj" />
     <Project Path="src/Sms.Test.WpfApp/Sms.Test.WpfApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sms.Test.ConsoleApp.Tests/Sms.Test.ConsoleApp.Tests.csproj" />
+    <Project Path="tests/Sms.Test.Contracts.Tests/Sms.Test.Contracts.Tests.csproj" />
+    <Project Path="tests/Sms.Test.Http.Tests/Sms.Test.Http.Tests.csproj" />
   </Folder>
 </Solution>
