@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sms.Test.ConsoleApp/Sms.Test.ConsoleApp.csproj" />
+    <Project Path="src/Sms.Test.Contracts/Sms.Test.Contracts.csproj" />
+    <Project Path="src/Sms.Test.Grpc/Sms.Test.Grpc.csproj" />
+    <Project Path="src/Sms.Test.Http/Sms.Test.Http.csproj" />
+    <Project Path="src/Sms.Test.WpfApp/Sms.Test.WpfApp.csproj" />
+  </Folder>
+</Solution>
